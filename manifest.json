@@ -1,16 +1,27 @@
 {
   "manifest_version": 3,
   "name": "Match Auto Clicker",
-  "version": "2.1",
-  "description": "Автоматически нажимает «Найти матч» / «Играть снова» с панелью управления и журналом.",
-  "permissions": ["storage"],
+  "version": "1.176",
+  "description": "Автоматически запускает матчи и проверяет контракты в CS Manager.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://manager.csst.at/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Match Auto Clicker"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": ["https://manager.csst.at/*"],
+      "js": ["visibility.js"],
+      "world": "MAIN",
+      "all_frames": false,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://manager.csst.at/*"],
       "js": ["content.js"],
       "all_frames": false,
       "run_at": "document_idle"

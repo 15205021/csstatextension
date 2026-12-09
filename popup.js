@@ -1,9 +1,13 @@
 document.getElementById("show").addEventListener("click", async () => {
   const msg = document.getElementById("msg");
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  chrome.tabs.sendMessage(tab.id, { type: "showPanel" }, () => {
-    if (chrome.runtime.lastError) {
-      msg.textContent = "Обновите страницу (F5) и нажмите снова";
+  if (!tab?.id) {
+    msg.textContent = "Откройте вкладку CS Manager";
+    return;
+  }
+  chrome.tabs.sendMessage(tab.id, { type: "showPanel" }, (response) => {
+    if (chrome.runtime.lastError || !response?.ok) {
+      msg.textContent = "Откройте или обновите вкладку manager.csst.at";
     } else {
       window.close();
     }
